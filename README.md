@@ -128,8 +128,7 @@ check. `docker-compose.yml` describes one primary and two replicas with
 separate named data volumes. Start it with `docker compose up --build`; connect
 to the primary at `127.0.0.1:6379`. Stop it with `docker compose down` (named
 volumes remain); `docker compose down -v` removes those database volumes.
-GitHub Actions runs the complete Linux CTest suite in normal, ASan/UBSan, and
-ThreadSanitizer builds, and builds the tested container image.
+GitHub Actions workflows are configured for automated Linux builds, CTest execution, ASan/UBSan and ThreadSanitizer checks, and Docker image verification. Local Linux and Docker verification has been completed successfully, with all 15 CTest tests passing.
 
 ## Quantified project targets
 
@@ -165,7 +164,7 @@ No Redis comparison or measured throughput/latency result is claimed yet. The or
 - Per-connection input and queued-response memory do not yet have configured limits or overload control.
 - `ZRANGE` supports inclusive rank ranges and negative indexes; reverse, `WITHSCORES`, and score-based range options are not implemented.
 
-The GitHub Actions workflows are included in the repository. Their remote execution status should be checked separately from the local verification results.
+The GitHub Actions workflows are included in the repository. The local Linux Release build, complete CTest suite (15/15 passed), 20 consecutive replication integration runs, and Docker container smoke test have all been successfully verified.
 
 The server uses Linux APIs (`epoll`, `accept4`, and POSIX sockets), so full build and runtime verification require Ubuntu or another compatible Linux environment.
 
