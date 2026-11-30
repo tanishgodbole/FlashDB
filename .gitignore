@@ -1,0 +1,26 @@
+/build/
+/build-*/
+/data/
+*.aof
+*.rdb
+__pycache__/
+
+# Compiled artifacts
+*.o
+*.a
+*.so
+*.exe
+*.dll
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+build*/
+data/
+*.aof
+*.rdb
+*.tmp
+benchmark-results.csv
+__pycache__/
+.git/
