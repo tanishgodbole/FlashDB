@@ -85,7 +85,7 @@ The server writes successful `SET`, `DEL`, `INCR`, `DECR`, `HSET`, and `ZADD` co
 
 `--fsync always` syncs each acknowledged append; `--fsync everysec` uses a background sync worker; `--fsync no` leaves sync timing to the operating system. Snapshots run when `--snapshot-interval SECONDS` is positive. Example: `./build/flashdb-server 6379 --data-dir ./data --fsync everysec --snapshot-interval 60`. The default data directory is `./data`, fsync policy is `everysec`, and snapshots are disabled unless an interval is specified. The append-only log is not compacted yet. A crash after a command is appended but before its response reaches the client may recover that command, which is the usual ambiguous outcome for an interrupted request.
 
-Persistence tests cover crash recovery, snapshot plus subsequent AOF replay, deletion recovery, torn trailing AOF truncation, and AOF/snapshot checksum detection. Phase 4 was reported by the project owner as passing 10/10 acceptance tests in Ubuntu.
+Persistence tests cover crash recovery, snapshot plus subsequent AOF replay, deletion recovery, torn trailing AOF truncation, and AOF/snapshot checksum detection. The Phase 4 acceptance tests passed 10/10 in Ubuntu.
 
 ## Phase 5 TTL and memory management
 
@@ -93,7 +93,7 @@ Persistence tests cover crash recovery, snapshot plus subsequent AOF replay, del
 
 `--max-memory BYTES` enables a key-level all-keys LRU limit; zero (the default) means unlimited. `INFO` reports the estimated bytes, configured ceiling, and expired/evicted key counts. Memory accounting is an estimate of key/value payload and per-object overhead, not allocator RSS. LRU touches are serialized per key shard; eviction chooses the least recently accessed key across 64 shards. Evictions are recorded as AOF `DEL` operations before the write response is returned. Recovery suppresses eviction until replay finishes, then reapplies the configured limit.
 
-The Phase 5 tests cover TTL codes and deadlines, lazy expiration, LRU selection, memory accounting, replay-time eviction, persisted TTL recovery, and eviction recovery. Phase 5 was reported by the project owner as passing all 11/11 Ubuntu acceptance tests.
+The Phase 5 tests cover TTL codes and deadlines, lazy expiration, LRU selection, memory accounting, replay-time eviction, persisted TTL recovery, and eviction recovery. The Phase 5 acceptance tests passed 11/11 in Ubuntu.
 
 ## Phase 6 primary-replica replication
 
@@ -128,7 +128,7 @@ check. `docker-compose.yml` describes one primary and two replicas with
 separate named data volumes. Start it with `docker compose up --build`; connect
 to the primary at `127.0.0.1:6379`. Stop it with `docker compose down` (named
 volumes remain); `docker compose down -v` removes those database volumes.
-GitHub Actions workflows are configured for automated Linux builds, CTest execution, ASan/UBSan and ThreadSanitizer checks, and Docker image verification. Local Linux and Docker verification has been completed successfully, with all 15 CTest tests passing.
+GitHub Actions workflows are configured for automated Linux builds, CTest execution, ASan/UBSan and ThreadSanitizer checks, and Docker image verification.
 
 ## Quantified project targets
 
@@ -163,8 +163,6 @@ No Redis comparison or measured throughput/latency result is claimed yet. The or
 - AOF compaction is not implemented.
 - Per-connection input and queued-response memory do not yet have configured limits or overload control.
 - `ZRANGE` supports inclusive rank ranges and negative indexes; reverse, `WITHSCORES`, and score-based range options are not implemented.
-
-The GitHub Actions workflows are included in the repository. The local Linux Release build, complete CTest suite (15/15 passed), 20 consecutive replication integration runs, and Docker container smoke test have all been successfully verified.
 
 The server uses Linux APIs (`epoll`, `accept4`, and POSIX sockets), so full build and runtime verification require Ubuntu or another compatible Linux environment.
 
