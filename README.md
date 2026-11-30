@@ -6,6 +6,17 @@ It combines a custom storage engine with a Linux event-driven TCP server, concur
 
 The project explores the engineering behind database internals: data structures, networking, concurrency, storage durability, replication, automated testing, and containerized deployment.
 
+## Key Features
+
+- **Custom storage engine:** Separate-chaining hash table and skip-list-based sorted sets.
+- **RESP2 server:** Non-blocking TCP server using Linux `epoll`.
+- **Concurrency:** Bounded worker pool, ordered per-client execution, and 64 lock stripes.
+- **Persistence:** Checksummed append-only file, atomic snapshots, and crash recovery.
+- **Memory management:** TTL expiration and key-level LRU eviction.
+- **Replication:** Asynchronous primary-replica replication with reconnect and recovery.
+- **Testing:** Unit, integration, concurrency, replication, and stress tests.
+- **Deployment:** Docker and Docker Compose with one primary and two replicas.
+
 ## Architecture
 
 ```mermaid
