@@ -160,4 +160,3 @@ The server uses Linux APIs (`epoll`, `accept4`, and POSIX sockets), so full buil
 
 CTest includes RESP parser, hash table, skip list, and command dispatcher unit tests, plus Python TCP smoke tests for partial reads, pipelining, large responses, shutdown, and command execution. Python 3 is required when tests are enabled.
 
-The server uses Linux APIs (`epoll`, `accept4`, and POSIX sockets), so full build and runtime verification require Ubuntu or another compatible Linux environment.
