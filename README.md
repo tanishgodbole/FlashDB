@@ -1,6 +1,10 @@
 # FlashDB
 
-FlashDB is an incremental C++20 Redis-compatible in-memory database project. Phase 1 provides a Linux TCP/RESP2 server. Phase 2 adds a custom in-memory storage engine and string, hash, sorted-set, and server commands.
+**FlashDB** is a Redis-inspired, RESP2-compatible in-memory database built from scratch in C++20.
+
+It combines a custom storage engine with a Linux event-driven TCP server, concurrent command execution, persistence and recovery, TTL-based expiration, memory management, and primary-replica replication.
+
+The project explores the engineering behind database internals: data structures, networking, concurrency, storage durability, replication, automated testing, and containerized deployment.
 
 ## Architecture
 
@@ -120,9 +124,39 @@ ThreadSanitizer builds, and builds the tested container image.
 
 The project brief sets engineering targets of at least 100 concurrent clients, 10,000 operations/second, p99 latency below 5 ms for a documented local workload, at least 15 supported commands, at least 50 meaningful automated test cases, and one primary with two replicas. These are goals, not measured results. The 100-client concurrency scenario is encoded in an integration test. No throughput, latency, or memory benchmark result is claimed. Phase 7 of the original eight-phase brief measures at 1, 10, 50, and 100 clients and compares against Redis with identical workloads.
 
-## Current status and limits
+## Verification status
 
-Phase 2 was reported as verified 6/6 in Ubuntu. Phase 3 was reported as verified 8/8 including ThreadSanitizer. Phase 4 was reported as verified 10/10 in Ubuntu. Phase 5 was reported as verified 11/11 in Ubuntu. Phase 6 was verified by the project owner with the complete Ubuntu ThreadSanitizer acceptance suite passing 12/12. Phase 7 stress/benchmark tooling and Phase 8 packaging/CI files have been added in this working turn, but neither phase is marked complete until their complete Linux acceptance suites have actually run successfully. The execution runner currently returns Wsl/E_ACCESSDENIED, so no new Linux test result or benchmark measurement is claimed here. `ZRANGE` supports inclusive rank ranges and negative indexes; `REV`, `WITHSCORES`, and score-based range options are not implemented.
+The following verification has been completed in an Ubuntu/WSL Linux environment:
+
+| Verification | Result |
+|---|---:|
+| Linux Release build | Passed |
+| Complete CTest suite | 15/15 passed |
+| Replication integration test | 20/20 consecutive runs passed |
+| Docker build and container smoke test | Passed |
+| Primary with two replicas | Healthy; replication verified |
+
+The complete CTest suite covers RESP parsing, hash tables, skip lists, command dispatch, concurrency, persistence, TTL eviction, server behavior, command integration, replication, stress testing, and benchmark tooling.
+
+The Docker smoke test verified a primary and two replicas using separate persistent volumes.
+
+### Performance and measurement status
+
+The project includes a benchmark client that measures `PING`, `INCR`, and `SET`/`GET` workloads at 1, 10, 50, and 100 concurrent clients. It records throughput, average latency, p50, p95, p99, and memory information where available.
+
+No Redis comparison or measured throughput/latency result is claimed yet. The original goals of 10,000 operations/second and p99 latency below 5 ms remain targets, not verified achievements.
+
+### Known limitations
+
+- Replication is asynchronous and provides eventual convergence; it does not implement quorum-based durability or automatic primary election.
+- Authentication and TLS are not implemented.
+- AOF compaction is not implemented.
+- Per-connection input and queued-response memory do not yet have configured limits or overload control.
+- `ZRANGE` supports inclusive rank ranges and negative indexes; reverse, `WITHSCORES`, and score-based range options are not implemented.
+
+The GitHub Actions workflows are included in the repository. Their remote execution status should be checked separately from the local verification results.
+
+The server uses Linux APIs (`epoll`, `accept4`, and POSIX sockets), so full build and runtime verification require Ubuntu or another compatible Linux environment.
 
 CTest includes RESP parser, hash table, skip list, and command dispatcher unit tests, plus Python TCP smoke tests for partial reads, pipelining, large responses, shutdown, and command execution. Python 3 is required when tests are enabled.
 
